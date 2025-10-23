@@ -1,0 +1,35 @@
+**Título: Problema con PrintPreviewDialog en C# - Paginación incorrecta en impresión de boletas**
+
+Hola comunidad, tengo un problema con una aplicación Windows Forms en C# que imprime boletas desde datos de Excel.
+
+**PROBLEMA:**
+- Al abrir PrintPreviewDialog, los registros se muestran de 2 en 2
+- Si tengo 19 registros, solo muestra 9-10 páginas
+- Se salta el primer registro
+- El orden no es secuencial
+
+**TECNOLOGÍAS:**
+- C# .NET 8.0
+- Windows Forms
+- NPOI (Excel)
+- PdfiumViewer (PDF)
+- System.Drawing.Printing
+
+**CÓDIGO RELEVANTE:**
+
+Método PrintPage (resumido):
+```csharp
+private void printDoc_PrintPage(object sender, PrintPageEventArgs e)
+{
+    if (datosAlumnos == null || indiceImpresionActual >= datosAlumnos.Rows.Count)
+    {
+        e.HasMorePages = false;
+        return;
+    }
+    
+    DataRow alumno = datosAlumnos.Rows[indiceImpresionActual];
+    // Dibujar campos...
+    
+    indiceImpresionActual++;
+    e.HasMorePages = indiceImpresionActual < datosAlumnos.Rows.Count;
+}
